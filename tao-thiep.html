@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo Link Thiệp Mời Cá Nhân Hóa • Kỷ Yếu Studio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#faf6ee">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/studio.css">
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div>
+        <p class="eyebrow-tag">Công cụ tạo link nội bộ</p>
+        <h1 class="studio-title">Viết Lời Mời &amp; Tạo Link Gửi Bạn Bè</h1>
+        <p class="studio-subtitle">
+          Nhập tên từng người bạn và lời mời riêng để tạo đường dẫn cá nhân hóa gửi qua Messenger, Zalo hoặc Instagram.
+        </p>
+      </div>
+      <a class="outline-link-btn" href="./" target="_blank" rel="noopener noreferrer">
+        <span>Xem trang thiệp gốc</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <div class="studio-grid">
+      <!-- LEFT COLUMN: Single + Batch Link Builders -->
+      <div class="studio-column">
+        <section class="studio-card" aria-labelledby="single-heading">
+          <div class="card-head">
+            <h2 id="single-heading" class="card-title">1. Tạo link riêng cho một người bạn</h2>
+            <p class="card-desc">Link tự động cập nhật ngay khi bạn nhập. Tên và lời mời được mã hóa gọn để không gãy khi gửi qua chat.</p>
+          </div>
+
+          <form id="single-form" class="studio-form" novalidate>
+            <div class="form-group">
+              <label for="single-salutation">Lời chào đầu thư</label>
+              <input
+                id="single-salutation"
+                name="salutation"
+                type="text"
+                maxlength="60"
+                placeholder="Ví dụ: Thân gửi"
+              >
+              <div class="preset-chips" aria-label="Gợi ý lời chào">
+                <button type="button" class="chip-btn" data-salutation="Thân gửi">Thân gửi</button>
+                <button type="button" class="chip-btn" data-salutation="Gửi cậu">Gửi cậu</button>
+                <button type="button" class="chip-btn" data-salutation="Trân trọng kính mời">Trân trọng kính mời</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="single-name">Tên bạn bè được mời</label>
+              <input
+                id="single-name"
+                name="to"
+                type="text"
+                maxlength="80"
+                required
+                placeholder="Ví dụ: Nguyễn Minh Anh"
+                enterkeyhint="next"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="single-msg">Lời mời riêng dành cho bạn ấy</label>
+              <textarea
+                id="single-msg"
+                name="msg"
+                rows="5"
+                maxlength="1200"
+                placeholder="Viết những dòng nhắn gửi chân thành của bạn..."
+              ></textarea>
+            </div>
+
+            <fieldset class="datetime-fieldset">
+              <legend>Ngày &amp; thời gian buổi chụp</legend>
+              <div class="datetime-pickers">
+                <div class="form-group">
+                  <label for="event-date-picker">Ngày chụp</label>
+                  <input id="event-date-picker" type="date" value="2027-05-09">
+                </div>
+                <div class="form-group">
+                  <label for="event-start-picker">Giờ bắt đầu</label>
+                  <input id="event-start-picker" type="time" value="08:00">
+                </div>
+                <div class="form-group">
+                  <label for="event-end-picker">Giờ kết thúc</label>
+                  <input id="event-end-picker" type="time" value="11:30">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="single-datetime">Hiển thị trên thiệp (tự cập nhật theo lịch hoặc gõ sửa trực tiếp)</label>
+                <input
+                  id="single-datetime"
+                  name="eventDateTime"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Ví dụ: 08:00 – 11:30 | Chủ nhật, 09/05/2027"
+                >
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="output-panel">
+            <label for="single-output-url" class="output-label">Link thiệp mời cá nhân hóa</label>
+            <div class="output-box">
+              <input
+                id="single-output-url"
+                type="url"
+                readonly
+                aria-label="Đường dẫn thiệp mời cá nhân hóa"
+              >
+              <span class="copy">
+                <button
+                  type="button"
+                  id="copy-single-btn"
+                  class="primary-btn copy-button"
+                  command="--copy"
+                  commandfor="single-output-url"
+                >
+                  <span class="copy-label">Copy link</span>
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+
+            <div class="output-actions">
+              <a id="preview-single-link" class="outline-link-btn" href="./" target="_blank" rel="noopener noreferrer">
+                Mở xem thử thiệp này
+              </a>
+              <button type="button" id="reset-msg-btn" class="text-btn">
+                Khôi phục mặc định
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="studio-card" aria-labelledby="batch-heading">
+          <div class="card-head">
+            <h2 id="batch-heading" class="card-title">2. Tạo link hàng loạt cho cả nhóm / lớp</h2>
+            <p class="card-desc">
+              Mỗi dòng nhập theo mẫu <code>Tên bạn | Lời mời riêng</code>. Nếu chỉ nhập tên, hệ thống tự dùng lời mời mặc định.
+            </p>
+          </div>
+
+          <form id="batch-form" class="studio-form">
+            <div class="form-group">
+              <label for="batch-input">Danh sách bạn bè</label>
+              <textarea
+                id="batch-input"
+                rows="6"
+                placeholder="Nguyễn Minh Anh | Cảm ơn cậu vì 3 năm cấp 3 cùng bàn nha!&#10;Trần Gia Huy&#10;Lê Khánh Linh | Nhớ mặc áo dài trắng nhé!"
+              ></textarea>
+            </div>
+            <div class="batch-controls">
+              <button type="submit" class="primary-btn">Tạo danh sách link</button>
+              <span class="copy" id="batch-copy-all-wrap" hidden>
+                <button
+                  type="button"
+                  id="copy-all-btn"
+                  class="outline-link-btn copy-button"
+                  command="--copy"
+                  commandfor="batch-plain-export"
+                >
+                  Copy toàn bộ danh sách
+                </button>
+                <span class="tip" role="status"></span>
+              </span>
+            </div>
+          </form>
+
+          <textarea id="batch-plain-export" class="visually-hidden" readonly aria-hidden="true"></textarea>
+          <ul id="batch-results" class="batch-results" aria-live="polite"></ul>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Portrait Frame Tester & GitHub Pages Reminder -->
+      <aside class="studio-column">
+        <section class="studio-card" aria-labelledby="portrait-test-heading">
+          <div class="card-head">
+            <h2 id="portrait-test-heading" class="card-title">3. Đặt ảnh của bạn vào khung vòm vàng</h2>
+            <p class="card-desc">
+              Chọn ảnh từ máy để gắn vào khung ngay trên trình duyệt của bạn, và tải về file <code>portrait.jpg</code> chuẩn 3:4 để đưa lên GitHub Pages.
+            </p>
+          </div>
+
+          <div class="portrait-preview-wrap">
+            <div class="portrait-arch-outer">
+              <div class="portrait-matboard">
+                <div class="portrait-arch-inner">
+                  <img
+                    id="studio-portrait-img"
+                    class="portrait-img"
+                    src="./assets/img/portrait-placeholder.svg"
+                    alt="Xem trước ảnh chân dung trong khung thiệp"
+                    width="600"
+                    height="800"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id="portrait-status-note" class="portrait-status-note" role="status"></p>
+
+          <div class="upload-tester">
+            <label for="portrait-file-input" class="file-pick-label">Chọn ảnh chân dung từ máy của bạn</label>
+            <input id="portrait-file-input" type="file" accept="image/*">
+            <div class="portrait-actions">
+              <a id="download-portrait-link" class="primary-btn" href="#" download="portrait.jpg" hidden>
+                Tải file portrait.jpg chuẩn
+              </a>
+              <button type="button" id="clear-portrait-preview-btn" class="text-btn" hidden>
+                Xóa ảnh xem trước
+              </button>
+            </div>
+          </div>
+
+          <div class="guide-note">
+            <strong>Để bạn bè mở link cũng thấy ảnh của bạn:</strong>
+            <ol>
+              <li>Chọn ảnh ở trên rồi bấm <strong>Tải file portrait.jpg chuẩn</strong>.</li>
+              <li>Chép file vừa tải vào thư mục <code>assets/img/portrait.jpg</code> (hỗ trợ cả <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>).</li>
+              <li>Chỉnh thông tin buổi chụp trong <code>assets/js/config.js</code> rồi đẩy code lên GitHub Pages.</li>
+            </ol>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="./assets/js/studio.js"></script>
+</body>
+</html>
