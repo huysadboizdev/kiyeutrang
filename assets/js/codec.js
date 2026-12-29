@@ -45,6 +45,27 @@ function base64UrlToBytes(token) {
   return bytes;
 }
 
+function getWeekdayIndex(year, month, day) {
+  if (typeof globalThis.Temporal?.PlainDate?.from === 'function') {
+    try {
+      const plainDate = globalThis.Temporal.PlainDate.from({ year, month, day, calendar: 'iso8601' }, { overflow: 'reject' });
+      return plainDate.dayOfWeek % 7;
+    } catch {
+      return -1;
+    }
+  }
+
+  const utcDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    utcDate.getUTCFullYear() !== year
+    || utcDate.getUTCMonth() !== month - 1
+    || utcDate.getUTCDate() !== day
+  ) {
+    return -1;
+  }
+  return utcDate.getUTCDay();
+}
+
 /**
  * Format an ISO calendar date (YYYY-MM-DD) and optional wall-clock time range into Vietnamese without timezone shift.
  */
@@ -55,27 +76,8 @@ export function formatVietnameseEventDateTime({ date = '', startTime = '', endTi
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-
-  let weekdayIndex;
-  if (typeof globalThis.Temporal?.PlainDate?.from === 'function') {
-    try {
-      const plainDate = globalThis.Temporal.PlainDate.from({ year, month, day, calendar: 'iso8601' }, { overflow: 'reject' });
-      // Temporal dayOfWeek: 1 (Monday) .. 7 (Sunday) -> JS 0 (Sunday) .. 6 (Saturday)
-      weekdayIndex = plainDate.dayOfWeek % 7;
-    } catch {
-      return '';
-    }
-  } else {
-    const utcDate = new Date(Date.UTC(year, month - 1, day));
-    if (
-      utcDate.getUTCFullYear() !== year
-      || utcDate.getUTCMonth() !== month - 1
-      || utcDate.getUTCDate() !== day
-    ) {
-      return '';
-    }
-    weekdayIndex = utcDate.getUTCDay();
-  }
+  const weekdayIndex = getWeekdayIndex(year, month, day);
+  if (weekdayIndex === -1) return '';
 
   const dd = String(day).padStart(2, '0');
   const mm = String(month).padStart(2, '0');
@@ -90,6 +92,74 @@ export function formatVietnameseEventDateTime({ date = '', startTime = '', endTi
     return `${cleanStart} | ${datePart}`;
   }
   return datePart;
+}
+
+/**
+ * Extract structured Vietnamese date parts from a formatted eventDateTime string for editorial split-date and calendar views.
+ */
+export function parseVietnameseEventDateTime(eventDateTimeText) {
+  const rawText = typeof eventDateTimeText === 'string' ? eventDateTimeText.trim() : '';
+  if (!rawText) {
+    return { isStructured: false, rawText: '' };
+  }
+
+  const dateMatch = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(rawText);
+  if (!dateMatch) {
+    return { isStructured: false, rawText };
+  }
+
+  const day = Number(dateMatch[1]);
+  const month = Number(dateMatch[2]);
+  const year = Number(dateMatch[3]);
+  const weekdayIndex = getWeekdayIndex(year, month, day);
+  if (weekdayIndex === -1) {
+    return { isStructured: false, rawText };
+  }
+
+  let timeRange = '';
+  const pipeIndex = rawText.indexOf('|');
+  if (pipeIndex !== -1 && pipeIndex < dateMatch.index) {
+    timeRange = rawText.slice(0, pipeIndex).trim();
+  }
+
+  return {
+    isStructured: true,
+    timeRange,
+    weekday: VIETNAMESE_WEEKDAYS[weekdayIndex],
+    day,
+    dayPadded: String(day).padStart(2, '0'),
+    month,
+    monthPadded: String(month).padStart(2, '0'),
+    year,
+    rawText,
+  };
+}
+
+/**
+ * Build a Monday-first (T2..CN) calendar grid for a given year and 1-indexed month.
+ */
+export function buildMonthlyCalendarGrid(year, month) {
+  const firstWeekday = getWeekdayIndex(year, month, 1);
+  if (firstWeekday === -1) return [];
+
+  // Convert JS Sunday=0..Saturday=6 into Monday-first offset 0..6
+  const leadingEmpty = (firstWeekday + 6) % 7;
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+  const weeks = [];
+  let row = Array(leadingEmpty).fill(null);
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    row.push(day);
+    if (row.length === 7) {
+      weeks.push(row);
+      row = [];
+    }
+  }
+  if (row.length > 0) {
+    while (row.length < 7) row.push(null);
+    weeks.push(row);
+  }
+  return weeks;
 }
 
 /**

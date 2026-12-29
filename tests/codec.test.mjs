@@ -7,6 +7,8 @@ import {
   buildInvitationUrl,
   parseBatchEntries,
   formatVietnameseEventDateTime,
+  parseVietnameseEventDateTime,
+  buildMonthlyCalendarGrid,
 } from '../assets/js/codec.js';
 
 const DEFAULTS = {
@@ -154,4 +156,44 @@ test('formatVietnameseEventDateTime formats calendar dates without timezone drif
     formatVietnameseEventDateTime({ date: 'invalid-date', startTime: '08:00', endTime: '10:00' }),
     '',
   );
+});
+
+test('parseVietnameseEventDateTime extracts split date parts and falls back on free-form text', () => {
+  assert.deepEqual(parseVietnameseEventDateTime('08:00 – 11:30 | Chủ nhật, 09/05/2027'), {
+    isStructured: true,
+    timeRange: '08:00 – 11:30',
+    weekday: 'Chủ nhật',
+    day: 9,
+    dayPadded: '09',
+    month: 5,
+    monthPadded: '05',
+    year: 2027,
+    rawText: '08:00 – 11:30 | Chủ nhật, 09/05/2027',
+  });
+
+  assert.deepEqual(parseVietnameseEventDateTime('15/05/2027'), {
+    isStructured: true,
+    timeRange: '',
+    weekday: 'Thứ bảy',
+    day: 15,
+    dayPadded: '15',
+    month: 5,
+    monthPadded: '05',
+    year: 2027,
+    rawText: '15/05/2027',
+  });
+
+  assert.deepEqual(parseVietnameseEventDateTime('Sáng cuối tuần này nhé'), {
+    isStructured: false,
+    rawText: 'Sáng cuối tuần này nhé',
+  });
+});
+
+test('buildMonthlyCalendarGrid creates Monday-first calendar cells for May 2027', () => {
+  // May 1, 2027 is Saturday -> Monday-first row has 5 leading nulls, then 1, 2
+  const grid = buildMonthlyCalendarGrid(2027, 5);
+  assert.deepEqual(grid[0], [null, null, null, null, null, 1, 2]);
+  assert.deepEqual(grid[1], [3, 4, 5, 6, 7, 8, 9]);
+  assert.equal(grid.at(-1)[0], 31);
+  assert.equal(grid.flat().filter(Boolean).length, 31);
 });

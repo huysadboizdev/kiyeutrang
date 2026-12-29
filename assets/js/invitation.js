@@ -1,5 +1,9 @@
 import { INVITATION_CONFIG } from './config.js';
-import { decodeInvitation } from './codec.js';
+import {
+  buildMonthlyCalendarGrid,
+  decodeInvitation,
+  parseVietnameseEventDateTime,
+} from './codec.js';
 import { resolvePortraitInto } from './portrait.js';
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,6 +40,81 @@ function setText(id, value) {
   }
 }
 
+function renderScheduleSection(eventDateTimeText) {
+  const parsed = parseVietnameseEventDateTime(eventDateTimeText);
+  const splitBlock = document.getElementById('split-date-block');
+  const fallbackBlock = document.getElementById('datetime-fallback-block');
+  const miniCalCard = document.getElementById('mini-calendar-card');
+  const timePill = document.getElementById('split-time-pill');
+  const calGrid = document.getElementById('mini-calendar-grid');
+
+  if (!splitBlock || !fallbackBlock || !miniCalCard || !calGrid) return;
+
+  if (!parsed.isStructured) {
+    splitBlock.hidden = true;
+    miniCalCard.hidden = true;
+    fallbackBlock.hidden = false;
+    setText('event-datetime', parsed.rawText || INVITATION_CONFIG.eventDateTimeText);
+    return;
+  }
+
+  splitBlock.hidden = false;
+  miniCalCard.hidden = false;
+  fallbackBlock.hidden = true;
+
+  setText('split-weekday', parsed.weekday);
+  setText('split-day', parsed.dayPadded);
+  setText('split-month', `Tháng ${parsed.monthPadded}`);
+  setText('split-year', String(parsed.year));
+
+  if (parsed.timeRange && timePill) {
+    timePill.hidden = false;
+    setText('split-time-range', parsed.timeRange);
+  } else if (timePill) {
+    timePill.hidden = true;
+  }
+
+  setText('mini-calendar-title', `Tháng ${parsed.monthPadded} / ${parsed.year}`);
+
+  const weeks = buildMonthlyCalendarGrid(parsed.year, parsed.month);
+  const cellNodes = [];
+  for (const week of weeks) {
+    for (const day of week) {
+      const cell = document.createElement('span');
+      if (day === null) {
+        cell.className = 'cal-cell cal-cell--empty';
+        cell.setAttribute('aria-hidden', 'true');
+        cellNodes.push(cell);
+        continue;
+      }
+
+      if (day === parsed.day) {
+        cell.className = 'cal-cell cal-cell--active';
+        cell.setAttribute('aria-label', `Ngày ${day} tháng ${parsed.month} năm ${parsed.year} (Ngày chụp)`);
+        const heartSvg = svgEl('svg', {
+          viewBox: '0 0 24 24',
+          class: 'cal-heart-svg',
+          'aria-hidden': 'true',
+        });
+        heartSvg.append(
+          svgEl('path', {
+            d: 'M12 21s-7.5-4.7-9.6-9.8C.9 7.3 4.1 3.8 7.8 3.8c2 0 3.5 1 4.2 2.2.7-1.2 2.2-2.2 4.2-2.2 3.7 0 6.9 3.5 5.4 7.4C19.5 16.3 12 21 12 21Z',
+            fill: 'currentColor',
+          }),
+        );
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(day);
+        cell.append(heartSvg, numSpan);
+      } else {
+        cell.className = 'cal-cell';
+        cell.textContent = String(day);
+      }
+      cellNodes.push(cell);
+    }
+  }
+  calGrid.replaceChildren(...cellNodes);
+}
+
 function renderInvitationContent() {
   const invitation = decodeInvitation(window.location.search, {
     salutation: INVITATION_CONFIG.defaultSalutation,
@@ -48,12 +127,17 @@ function renderInvitationContent() {
     document.title = `${INVITATION_CONFIG.eventTitle} — Gửi ${invitation.to}`;
   }
 
+  const classShort = INVITATION_CONFIG.classAndSchool.split('•')[0].trim();
+  const arcLabel = `✦ ${INVITATION_CONFIG.ownerFullName.toUpperCase()} • ${classShort.toUpperCase()} ✦`;
+  setText('arc-top-text', arcLabel);
+
   setText('gate-school-year', INVITATION_CONFIG.schoolYear);
   setText('sheet-school-year', INVITATION_CONFIG.schoolYear);
   setText('wax-monogram', INVITATION_CONFIG.monogram);
   setText('envelope-recipient', invitation.to);
   setText('envelope-sender', `Từ ${INVITATION_CONFIG.ownerName} • ${INVITATION_CONFIG.classAndSchool}`);
 
+  setText('hero-owner-name', INVITATION_CONFIG.ownerFullName);
   setText('portrait-owner-class', INVITATION_CONFIG.classAndSchool);
   setText('portrait-caption-text', INVITATION_CONFIG.portraitCaption);
 
@@ -65,10 +149,12 @@ function renderInvitationContent() {
   setText('invite-signature', INVITATION_CONFIG.ownerName);
   setText('invite-owner-full', INVITATION_CONFIG.ownerFullName);
 
-  setText('event-datetime', invitation.eventDateTime);
+  renderScheduleSection(invitation.eventDateTime);
+
   setText('event-location-name', INVITATION_CONFIG.locationName);
   setText('event-location-address', INVITATION_CONFIG.locationAddress);
   setText('youth-quote', INVITATION_CONFIG.youthQuote);
+  setText('closing-meta', `${INVITATION_CONFIG.ownerFullName} • ${INVITATION_CONFIG.classAndSchool}`);
 
   const mapLink = document.getElementById('event-map-link');
   if (mapLink) {
@@ -314,7 +400,6 @@ function setupEnvelopeInteraction() {
     gate.hidden = true;
     gate.classList.remove('is-leaving');
     sheet.hidden = false;
-    // Force reflow so unfolding animation restarts reliably on replays
     void sheet.offsetWidth;
     sheet.classList.add('is-revealed');
     isAnimating = false;

@@ -9,8 +9,8 @@
 
   <!-- Open Graph preview when sharing on Messenger / Zalo / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Thiệp Mời Chụp Ảnh Kỷ Yếu">
-  <meta property="og:description" content="Chạm để mở phong bì niêm phong và xem lời mời dành riêng cho bạn.">
+  <meta property="og:title" content="Thiệp Mời Chụp Ảnh Kỷ Yếu • Trịnh Thị Trang">
+  <meta property="og:description" content="Chạm để mở dấu sáp niêm phong và xem lời mời dành riêng cho bạn.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,21 +20,29 @@
   <link rel="stylesheet" href="./assets/css/main.css">
 </head>
 <body>
-  <!-- Ambient warm sunlight + subtle paper texture -->
+  <!-- Warm parchment desk backdrop -->
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="sunlight-wash"></div>
     <div class="paper-grain"></div>
   </div>
 
-  <!-- Continuous ambient & edge-framed celebration layers (phoenix petals + rainbow balloons) -->
+  <!-- Continuous falling phoenix petals & rainbow balloons -->
   <div id="ambient-celebration" class="celebration-layer celebration-layer--ambient" aria-hidden="true"></div>
   <div id="edge-celebration" class="celebration-layer celebration-layer--edges" aria-hidden="true"></div>
 
   <main class="stage">
-    <!-- SCREEN 1: 3D Wax-Sealed Envelope Gate -->
-    <section id="envelope-gate" class="envelope-gate" aria-label="Phong bì thiệp mời">
+    <!-- SCREEN 1: Luxury Wax-Sealed Envelope Cover Gate -->
+    <section id="envelope-gate" class="envelope-gate" aria-label="Bìa phong bì thiệp mời">
       <div class="envelope-intro">
-        <p class="eyebrow-tag" id="gate-school-year">Niên khóa 2024 – 2027</p>
+        <p class="eyebrow-tag">
+          <svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l2.3 6.2L20.5 10l-6.2 1.8L12 18l-2.3-6.2L3.5 10l6.2-1.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          <span id="gate-school-year">Niên khóa 2024 – 2027</span>
+          <svg class="inline-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l2.3 6.2L20.5 10l-6.2 1.8L12 18l-2.3-6.2L3.5 10l6.2-1.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </p>
         <p class="gate-subtitle">Một lá thư nhỏ từ những năm tháng rực rỡ nhất</p>
       </div>
 
@@ -43,7 +51,7 @@
           <div class="envelope-back"></div>
           <div class="envelope-glow" aria-hidden="true"></div>
 
-          <!-- Inner peeking letter preview -->
+          <!-- Inner peeking card preview -->
           <div class="envelope-letter-peek" aria-hidden="true">
             <span class="peek-line peek-line--short"></span>
             <span class="peek-title">Thiệp Mời Kỷ Yếu</span>
@@ -52,10 +60,27 @@
           </div>
 
           <div class="envelope-pocket">
+            <!-- Filigree corner flourishes on envelope -->
+            <svg class="filigree-corner filigree-corner--bl" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+            </svg>
+            <svg class="filigree-corner filigree-corner--br" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+            </svg>
+
             <div class="envelope-address">
               <span class="address-label">Trân trọng kính gửi</span>
               <strong class="address-name" id="envelope-recipient">Bạn thương mến</strong>
-              <span class="address-sender" id="envelope-sender">Từ Trang • Lớp 12A6</span>
+              <div class="fleuron-rule" aria-hidden="true">
+                <span class="rule-bar"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 4c2 3 2 5.5 0 7.5C10 9.5 10 7 12 4ZM19 10c-2.5 2-5 2-7 0 2-2 4.5-2 7 0ZM5 10c2.5-2 5-2 7 0-2 2-4.5 2-7 0ZM12 20c-1.8-2.5-1.8-5 0-7 1.8 2 1.8 4.5 0 7Z" fill="currentColor" opacity="0.82" />
+                </svg>
+                <span class="rule-bar"></span>
+              </div>
+              <span class="address-sender" id="envelope-sender">Từ Trang • Lớp 12A6 • THPT Triệu Sơn 1</span>
             </div>
           </div>
 
@@ -75,9 +100,13 @@
         </div>
 
         <div class="gate-actions">
-          <button type="button" id="open-text-btn" class="open-cue-btn">
-            <span>Chạm vào dấu sáp để mở thiệp</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <button type="button" id="open-text-btn" class="open-cue-btn shimmer-pill">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M3 8l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+            </svg>
+            <span>Chạm để mở thiệp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
@@ -85,7 +114,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: Classic Luxury Two-Page Invitation Folio -->
+    <!-- SCREEN 2: Editorial Luxury Invitation Card (Inspired by Print Stationery) -->
     <article id="invitation-sheet" class="invitation-sheet" hidden aria-label="Nội dung thiệp mời kỷ yếu">
       <div class="sheet-top-bar">
         <button type="button" id="replay-envelope-btn" class="ghost-action-btn">
@@ -93,147 +122,317 @@
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="M3 7l9 6 9-6" />
           </svg>
-          <span>Xem lại phong bì</span>
+          <span>Xem lại bìa thiệp</span>
         </button>
       </div>
 
-      <div class="folio-frame">
-        <!-- Decorative SVG gold corners -->
-        <svg class="corner-ornament corner-ornament--tl" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M2 58V14C2 7.4 7.4 2 14 2h44M10 42V18c0-4.4 3.6-8 8-8h24" fill="none" stroke="currentColor" stroke-width="1.3" />
-          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+      <div class="editorial-card">
+        <!-- Outer card corner filigree ornaments -->
+        <svg class="filigree-corner filigree-corner--tl" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.25" />
+          <circle cx="11" cy="11" r="2" fill="currentColor" />
         </svg>
-        <svg class="corner-ornament corner-ornament--tr" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M2 58V14C2 7.4 7.4 2 14 2h44M10 42V18c0-4.4 3.6-8 8-8h24" fill="none" stroke="currentColor" stroke-width="1.3" />
-          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
-        </svg>
-        <svg class="corner-ornament corner-ornament--bl" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M2 58V14C2 7.4 7.4 2 14 2h44M10 42V18c0-4.4 3.6-8 8-8h24" fill="none" stroke="currentColor" stroke-width="1.3" />
-          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
-        </svg>
-        <svg class="corner-ornament corner-ornament--br" viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M2 58V14C2 7.4 7.4 2 14 2h44M10 42V18c0-4.4 3.6-8 8-8h24" fill="none" stroke="currentColor" stroke-width="1.3" />
-          <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+        <svg class="filigree-corner filigree-corner--tr" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.25" />
+          <circle cx="11" cy="11" r="2" fill="currentColor" />
         </svg>
 
-        <div class="folio-spread">
-          <!-- LEFT FOLIO: Portrait Frame + Youth Milestone -->
-          <div class="folio-left">
-            <div class="youth-badge reveal-item" style="--stagger: 1;">
-              <!-- Delicate phoenix blossom SVG accent -->
-              <svg class="phoenix-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3c1.8 2.8 1.8 5.2 0 7-1.8-1.8-1.8-4.2 0-7Z" fill="var(--color-phoenix-petal)" opacity="0.85" />
-                <path d="M20.5 9.2c-2.3 2.3-4.7 2.8-6.8 1.5 1-2.2 3.2-3.4 6.8-1.5Z" fill="var(--color-phoenix-petal)" opacity="0.72" />
-                <path d="M3.5 9.2c3.6-1.9 5.8-.7 6.8 1.5-2.1 1.3-4.5.8-6.8-1.5Z" fill="var(--color-phoenix-petal)" opacity="0.72" />
-                <path d="M17.2 19.5c-2.6-.7-4.1-2.4-4.2-4.8 2.3.2 4 1.8 4.2 4.8Z" fill="var(--color-gold-base)" opacity="0.8" />
-                <path d="M6.8 19.5c.2-3 1.9-4.6 4.2-4.8-.1 2.4-1.6 4.1-4.2 4.8Z" fill="var(--color-gold-base)" opacity="0.8" />
-                <circle cx="12" cy="12" r="1.5" fill="var(--color-gold-deep)" />
-              </svg>
-              <span id="sheet-school-year">Niên khóa 2024 – 2027</span>
+        <!-- SECTION 1: Hero Header + Curved SVG Text Arch Portrait -->
+        <header class="hero-section reveal-item" style="--stagger: 1;">
+          <div class="hero-micro-bar">
+            <span class="micro-line"></span>
+            <p class="hero-kicker" id="event-subtitle">Lưu Bút Ngày Xanh</p>
+            <span class="micro-line"></span>
+          </div>
+
+          <h1 id="invitation-heading" class="invitation-title" tabindex="-1">
+            Thiệp Mời Chụp Kỷ Yếu
+          </h1>
+
+          <p class="hero-school-year" id="sheet-school-year">Niên khóa 2024 – 2027</p>
+
+          <!-- Arch Portrait Showcase with Curved SVG Arc Typography -->
+          <figure class="portrait-arch-stage reveal-item" style="--stagger: 2;">
+            <div class="portrait-dome-backdrop" aria-hidden="true"></div>
+
+            <!-- Decorative curved SVG frame with arc typography -->
+            <svg class="portrait-arc-svg" viewBox="0 0 360 440" aria-hidden="true">
+              <defs>
+                <path id="portrait-top-arc" d="M 46,192 A 134,134 0 0,1 314,192" />
+                <linearGradient id="arch-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#855e1c" />
+                  <stop offset="50%" stop-color="#d7b875" />
+                  <stop offset="100%" stop-color="#855e1c" />
+                </linearGradient>
+              </defs>
+
+              <!-- Outer dotted + double hairline arch -->
+              <path
+                d="M 28,412 L 28,192 A 152,152 0 0,1 332,192 L 332,412"
+                fill="none"
+                stroke="url(#arch-gold-grad)"
+                stroke-width="1.2"
+                stroke-dasharray="2 5"
+                opacity="0.7"
+              />
+              <path
+                d="M 38,412 L 38,192 A 142,142 0 0,1 322,192 L 322,412"
+                fill="none"
+                stroke="url(#arch-gold-grad)"
+                stroke-width="1"
+                opacity="0.55"
+              />
+
+              <!-- Curved SVG text arching gracefully over the portrait -->
+              <text class="svg-arc-label">
+                <textPath id="arc-top-text" href="#portrait-top-arc" startOffset="50%" text-anchor="middle">
+                  ✦ TRỊNH THỊ TRANG • LỚP 12A6 ✦
+                </textPath>
+              </text>
+
+              <!-- Fine-line phoenix flower & leaf flourish at bottom corners of arch -->
+              <g transform="translate(50, 392)" stroke="#855e1c" stroke-width="1.4" fill="none">
+                <path d="M-12 10 Q2 -4 18 -8" />
+                <circle cx="8" cy="-4" r="4" fill="#c84b31" fill-opacity="0.35" stroke="#c84b31" />
+                <circle cx="-1" cy="3" r="3" fill="#d7b875" fill-opacity="0.5" stroke="#855e1c" />
+              </g>
+              <g transform="translate(310, 392) scale(-1, 1)" stroke="#855e1c" stroke-width="1.4" fill="none">
+                <path d="M-12 10 Q2 -4 18 -8" />
+                <circle cx="8" cy="-4" r="4" fill="#c84b31" fill-opacity="0.35" stroke="#c84b31" />
+                <circle cx="-1" cy="3" r="3" fill="#d7b875" fill-opacity="0.5" stroke="#855e1c" />
+              </g>
+            </svg>
+
+            <div class="portrait-arch-outer">
+              <div class="portrait-matboard">
+                <div class="portrait-arch-inner">
+                  <img
+                    id="portrait-image"
+                    class="portrait-img"
+                    src="./assets/img/portrait-placeholder.svg"
+                    alt="Ảnh chân dung kỷ yếu"
+                    width="600"
+                    height="800"
+                    decoding="async"
+                    fetchpriority="high"
+                  >
+                  <div class="portrait-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
             </div>
 
-            <figure class="portrait-showcase reveal-item" style="--stagger: 2;">
-              <div class="portrait-arch-outer">
-                <div class="portrait-matboard">
-                  <div class="portrait-arch-inner">
-                    <img
-                      id="portrait-image"
-                      class="portrait-img"
-                      src="./assets/img/portrait.jpg"
-                      alt="Ảnh chân dung kỷ yếu"
-                      width="600"
-                      height="800"
-                      decoding="async"
-                      fetchpriority="high"
-                    >
-                    <div class="portrait-sheen" aria-hidden="true"></div>
-                  </div>
-                </div>
-              </div>
-              <figcaption class="portrait-caption">
-                <span class="caption-owner" id="portrait-owner-class">Lớp 12A6 • THPT Triệu Sơn 1</span>
-                <span class="caption-sub" id="portrait-caption-text">Tuổi 18 rực rỡ • Lưu giữ thanh xuân</span>
-              </figcaption>
-            </figure>
-          </div>
+            <figcaption class="portrait-caption">
+              <span class="caption-name" id="hero-owner-name">Trịnh Thị Trang</span>
+              <span class="caption-owner" id="portrait-owner-class">Lớp 12A6 • THPT Triệu Sơn 1</span>
+              <span class="caption-sub" id="portrait-caption-text">Tuổi 18 rực rỡ • Lưu giữ thanh xuân</span>
+            </figcaption>
+          </figure>
+        </header>
 
-          <div class="folio-spine" aria-hidden="true"></div>
-
-          <!-- RIGHT FOLIO: Personalized Invitation + Event Info -->
-          <div class="folio-right">
-            <header class="invitation-header reveal-item" style="--stagger: 2;">
-              <p class="header-kicker" id="event-subtitle">Lưu Bút Ngày Xanh</p>
-              <h1 id="invitation-heading" class="invitation-title" tabindex="-1">
-                Thiệp Mời Chụp Kỷ Yếu
-              </h1>
-              <div class="gold-divider" aria-hidden="true">
-                <span class="divider-line"></span>
-                <span class="divider-diamond"></span>
-                <span class="divider-line"></span>
-              </div>
-            </header>
-
-            <section class="recipient-section reveal-item" style="--stagger: 3;" aria-label="Lời mời dành riêng cho bạn">
-              <p class="salutation-line">
-                <span class="salutation-prefix" id="invite-salutation">Thân gửi</span>
-                <span class="recipient-name" id="invite-recipient">Bạn thương mến</span>
-              </p>
-
-              <p class="invitation-message" id="invite-message"></p>
-
-              <div class="signature-block">
-                <span class="signature-note">Trân trọng,</span>
-                <span class="signature-hand" id="invite-signature">Trang</span>
-                <span class="signature-full" id="invite-owner-full">Trịnh Thị Trang</span>
-              </div>
-            </section>
-
-            <section class="details-section reveal-item" style="--stagger: 4;" aria-label="Thông tin chi tiết buổi chụp">
-              <div class="detail-item">
-                <div class="detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M16 3v4M8 3v4M3 10h18" stroke-linecap="round" />
-                  </svg>
-                </div>
-                <div class="detail-content">
-                  <span class="detail-label">Thời gian</span>
-                  <strong class="detail-value" id="event-datetime">08:00 – 11:30 | Chủ nhật, 09/05/2027</strong>
-                </div>
-              </div>
-
-              <div class="detail-item">
-                <div class="detail-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                    <path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11Z" />
-                    <circle cx="12" cy="10" r="2.2" />
-                  </svg>
-                </div>
-                <div class="detail-content">
-                  <span class="detail-label">Địa điểm</span>
-                  <strong class="detail-value" id="event-location-name">Sân trường THPT Triệu Sơn 1</strong>
-                  <span class="detail-sub" id="event-location-address">Đường Triệu Quốc Đạt, Triệu Sơn, Thanh Hóa</span>
-                  <a
-                    id="event-map-link"
-                    class="detail-map-link"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Xem bản đồ chỉ đường
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </section>
-
-            <footer class="youth-quote-footer reveal-item" style="--stagger: 5;">
-              <blockquote class="youth-quote" id="youth-quote"></blockquote>
-            </footer>
-          </div>
+        <!-- Vertical hairline thread connector -->
+        <div class="thread-connector" aria-hidden="true">
+          <span class="thread-line"></span>
+          <svg class="thread-node" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" fill="currentColor" />
+          </svg>
+          <span class="thread-line"></span>
         </div>
+
+        <!-- SECTION 2: Double-Bordered Filigree Personalized Letter -->
+        <section class="framed-card reveal-item" style="--stagger: 3;" aria-label="Lời mời dành riêng cho bạn">
+          <svg class="filigree-corner filigree-corner--tl" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+          <svg class="filigree-corner filigree-corner--tr" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+          <svg class="filigree-corner filigree-corner--bl" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+          <svg class="filigree-corner filigree-corner--br" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M3 37V15C3 8.4 8.4 3 15 3h22M10 30V18c0-4.4 3.6-8 8-8h12" fill="none" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+
+          <div class="card-emblem" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.2 4.8C16.5 4.8 12.2 6.8 9 10.5c-2.5 2.8-3.8 6-4.2 8.7l3-.6c2.7-.4 5.9-1.7 8.7-4.2 3.7-3.2 5.7-7.5 5.7-11.2Z" stroke-linejoin="round" />
+              <path d="M4.8 19.2L14 10" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <p class="section-eyebrow">Trân Trọng Kính Mời</p>
+
+          <p class="salutation-line">
+            <span class="salutation-prefix" id="invite-salutation">Thân gửi</span>
+            <span class="recipient-name" id="invite-recipient">Bạn thương mến</span>
+          </p>
+
+          <p class="invitation-message" id="invite-message"></p>
+
+          <div class="signature-block">
+            <span class="signature-note">Thân ái,</span>
+            <div class="signature-name-row">
+              <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 19l7-7 3 3-7 7-3-3Z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z" stroke-linejoin="round" />
+              </svg>
+              <span class="signature-hand" id="invite-signature">Trang</span>
+            </div>
+            <span class="signature-full" id="invite-owner-full">Trịnh Thị Trang</span>
+          </div>
+        </section>
+
+        <!-- Vertical hairline thread connector -->
+        <div class="thread-connector" aria-hidden="true">
+          <span class="thread-line"></span>
+          <svg class="thread-node" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" fill="currentColor" />
+          </svg>
+          <span class="thread-line"></span>
+        </div>
+
+        <!-- SECTION 3: Sculptural Split Date + Mini Monthly Calendar -->
+        <section class="framed-card framed-card--with-banner reveal-item" style="--stagger: 4;" aria-label="Thời gian buổi chụp">
+          <div class="burgundy-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path d="M16 3v4M8 3v4M3 10h18" stroke-linecap="round" />
+            </svg>
+            <h2>Thời Gian Buổi Chụp</h2>
+          </div>
+
+          <div class="framed-card-body">
+            <!-- Structured Split-Date Display -->
+            <div id="split-date-block" class="split-date-block">
+              <div class="split-date-row">
+                <span class="split-weekday" id="split-weekday">Chủ nhật</span>
+                <span class="split-day-wrap">
+                  <strong class="split-day" id="split-day">09</strong>
+                </span>
+                <div class="split-month-year">
+                  <span class="split-month" id="split-month">Tháng 05</span>
+                  <span class="split-year" id="split-year">2027</span>
+                </div>
+              </div>
+
+              <div class="time-pill" id="split-time-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span id="split-time-range">08:00 – 11:30</span>
+              </div>
+            </div>
+
+            <!-- Fallback single-line time display when user types custom free-form text -->
+            <div id="datetime-fallback-block" class="datetime-fallback" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <strong id="event-datetime">08:00 – 11:30 | Chủ nhật, 09/05/2027</strong>
+            </div>
+
+            <!-- Embedded Mini Monthly Calendar -->
+            <div id="mini-calendar-card" class="mini-calendar-card">
+              <div class="mini-calendar-head">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M12 21s-7-4.5-9-9.5C1.5 7.5 4.6 4 8.2 4c2 0 3.3 1 3.8 2 .5-1 1.8-2 3.8-2 3.6 0 6.7 3.5 5.2 7.5-2 5-9 9.5-9 9.5Z" stroke-linejoin="round" />
+                </svg>
+                <span id="mini-calendar-title">Tháng 05 / 2027</span>
+              </div>
+              <div class="mini-calendar-weekdays" aria-hidden="true">
+                <span>T2</span>
+                <span>T3</span>
+                <span>T4</span>
+                <span>T5</span>
+                <span>T6</span>
+                <span>T7</span>
+                <span>CN</span>
+              </div>
+              <div id="mini-calendar-grid" class="mini-calendar-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Vertical hairline thread connector -->
+        <div class="thread-connector" aria-hidden="true">
+          <span class="thread-line"></span>
+          <svg class="thread-node" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" fill="currentColor" />
+          </svg>
+          <span class="thread-line"></span>
+        </div>
+
+        <!-- SECTION 4: Location Card + Map Shimmer Button -->
+        <section class="framed-card framed-card--with-banner reveal-item" style="--stagger: 5;" aria-label="Địa điểm buổi chụp">
+          <div class="burgundy-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M12 21s-6-5.6-6-11a6 6 0 1 1 12 0c0 5.4-6 11-6 11Z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <h2>Địa Điểm Gặp Gỡ</h2>
+          </div>
+
+          <div class="framed-card-body location-body">
+            <div class="location-emblem" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 21h18M5 21V9l7-5 7 5v12" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 21v-6h6v6M10 10h4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <strong class="location-name" id="event-location-name">Sân trường THPT Triệu Sơn 1</strong>
+            <p class="location-address" id="event-location-address">Đường Triệu Quốc Đạt, Triệu Sơn, Thanh Hóa</p>
+
+            <a
+              id="event-map-link"
+              class="map-cta-btn shimmer-pill"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" stroke-linejoin="round" />
+              </svg>
+              <span>Chỉ đường Google Maps</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Contrasting Burgundy Closing Band -->
+        <footer class="closing-band reveal-item" style="--stagger: 6;">
+          <div class="closing-band-inner">
+            <!-- Fine-line twin phoenix blossom illustration -->
+            <svg class="closing-floral-svg" width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+              <path d="M12 32 Q24 18 32 8 Q40 18 52 32" stroke="#d7b875" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M32 8 C35 14 35 20 32 24 C29 20 29 14 32 8Z" fill="#e6886d" opacity="0.85" />
+              <circle cx="20" cy="24" r="3.5" fill="#d7b875" opacity="0.85" />
+              <circle cx="44" cy="24" r="3.5" fill="#d7b875" opacity="0.85" />
+              <circle cx="32" cy="30" r="2" fill="#f5ebd4" />
+            </svg>
+
+            <blockquote class="youth-quote" id="youth-quote"></blockquote>
+
+            <div class="closing-divider" aria-hidden="true">
+              <span></span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" />
+              </svg>
+              <span></span>
+            </div>
+
+            <p class="closing-thanks">Rất hân hạnh được đón tiếp &amp; lưu giữ thanh xuân cùng bạn!</p>
+            <p class="closing-meta" id="closing-meta">Trịnh Thị Trang • Lớp 12A6 • THPT Triệu Sơn 1</p>
+          </div>
+        </footer>
       </div>
     </article>
   </main>
